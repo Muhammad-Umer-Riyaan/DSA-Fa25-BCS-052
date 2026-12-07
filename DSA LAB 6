@@ -1,0 +1,322 @@
+// LAB 6 TASK 1
+#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* next;
+
+    Node(int value) {
+        data = value;
+        next = NULL;
+    }
+};
+
+class Queue {
+private:
+    Node* front;
+    Node* rear;
+
+public:
+    Queue() {
+        front = NULL;
+        rear = NULL;
+    }
+
+    // Insert element into queue
+    void enqueue(int value) {
+        Node* newNode = new Node(value);
+
+        if (rear == NULL) {
+            front = rear = newNode;
+        }
+        else {
+            rear->next = newNode;
+            rear = newNode;
+        }
+
+        cout << value << " inserted into queue.\n";
+    }
+
+    // Remove element from queue
+    void dequeue() {
+        if (front == NULL) {
+            cout << "Queue is Empty!\n";
+            return;
+        }
+
+        Node* temp = front;
+        cout << "Deleted element: " << front->data << endl;
+
+        front = front->next;
+
+        if (front == NULL) {
+            rear = NULL;
+        }
+
+        delete temp;
+    }
+
+    // Display front element
+    void peek() {
+        if (front == NULL) {
+            cout << "Queue is Empty!\n";
+        }
+        else {
+            cout << "Front element: " << front->data << endl;
+        }
+    }
+
+    // Display all queue elements
+    void display() {
+        if (front == NULL) {
+            cout << "Queue is Empty!\n";
+            return;
+        }
+
+        Node* temp = front;
+
+        cout << "Queue: ";
+
+        while (temp != NULL) {
+            cout << temp->data << " ";
+            temp = temp->next;
+        }
+
+        cout << endl;
+    }
+};
+
+int main() {
+    Queue q;
+    int choice, value;
+
+    do {
+        cout << "\n--- Dynamic Queue Menu ---\n";
+        cout << "1. Enqueue\n";
+        cout << "2. Dequeue\n";
+        cout << "3. Peek\n";
+        cout << "4. Display\n";
+        cout << "5. Exit\n";
+
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            cout << "Enter value: ";
+            cin >> value;
+            q.enqueue(value);
+            break;
+
+        case 2:
+            q.dequeue();
+            break;
+
+        case 3:
+            q.peek();
+            break;
+
+        case 4:
+            q.display();
+            break;
+
+        case 5:
+            cout << "Program Ended.\n";
+            break;
+
+        default:
+            cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
+
+
+
+
+
+//// LAB 6 TASK 2
+
+
+#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* next;
+    Node* prev;
+
+    Node(int value) {
+        data = value;
+        next = NULL;
+        prev = NULL;
+    }
+};
+
+class Deque {
+private:
+    Node* front;
+    Node* rear;
+
+public:
+    Deque() {
+        front = NULL;
+        rear = NULL;
+    }
+
+    // Insert at front
+    void insertFront(int value) {
+        Node* newNode = new Node(value);
+
+        if (front == NULL) {
+            front = rear = newNode;
+        }
+        else {
+            newNode->next = front;
+            front->prev = newNode;
+            front = newNode;
+        }
+
+        cout << value << " inserted at front.\n";
+    }
+
+    // Insert at rear
+    void insertRear(int value) {
+        Node* newNode = new Node(value);
+
+        if (rear == NULL) {
+            front = rear = newNode;
+        }
+        else {
+            rear->next = newNode;
+            newNode->prev = rear;
+            rear = newNode;
+        }
+
+        cout << value << " inserted at rear.\n";
+    }
+
+    // Delete from front
+    void deleteFront() {
+        if (front == NULL) {
+            cout << "Deque is Empty!\n";
+            return;
+        }
+
+        Node* temp = front;
+
+        cout << "Deleted from front: " << temp->data << endl;
+
+        front = front->next;
+
+        if (front == NULL) {
+            rear = NULL;
+        }
+        else {
+            front->prev = NULL;
+        }
+
+        delete temp;
+    }
+
+    // Delete from rear
+    void deleteRear() {
+        if (rear == NULL) {
+            cout << "Deque is Empty!\n";
+            return;
+        }
+
+        Node* temp = rear;
+
+        cout << "Deleted from rear: " << temp->data << endl;
+
+        rear = rear->prev;
+
+        if (rear == NULL) {
+            front = NULL;
+        }
+        else {
+            rear->next = NULL;
+        }
+
+        delete temp;
+    }
+
+    // Display deque
+    void display() {
+        if (front == NULL) {
+            cout << "Deque is Empty!\n";
+            return;
+        }
+
+        Node* temp = front;
+
+        cout << "Deque: ";
+
+        while (temp != NULL) {
+            cout << temp->data << " ";
+            temp = temp->next;
+        }
+
+        cout << endl;
+    }
+};
+
+int main() {
+    Deque d;
+    int choice, value;
+
+    do {
+        cout << "\n--- Deque Menu ---\n";
+        cout << "1. Insert at Front\n";
+        cout << "2. Insert at Rear\n";
+        cout << "3. Delete from Front\n";
+        cout << "4. Delete from Rear\n";
+        cout << "5. Display\n";
+        cout << "6. Exit\n";
+
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            cout << "Enter value: ";
+            cin >> value;
+            d.insertFront(value);
+            break;
+
+        case 2:
+            cout << "Enter value: ";
+            cin >> value;
+            d.insertRear(value);
+            break;
+
+        case 3:
+            d.deleteFront();
+            break;
+
+        case 4:
+            d.deleteRear();
+            break;
+
+        case 5:
+            d.display();
+            break;
+
+        case 6:
+            cout << "Program Ended.\n";
+            break;
+
+        default:
+            cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
